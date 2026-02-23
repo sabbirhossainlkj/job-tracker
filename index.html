@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    <!-- daisyui & tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- daisyui themes -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <!-- cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            font-family: "Geist", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate- mx-auto py-6">
+    <header class="w-10/12 mx-auto space-y-5">
+        <h2 class=" font-bold text-2xl text-neutral">Job Application Tracker</h2>
+        <div class="grid grid-cols-3 gap-5">
+            <div class="bg-purple-300 p-5 rounded-2xl border border-[#E6E7E9] shadow-lg shadow-slate-200">
+                <p>Total</p>
+                <p id="Total" class="font-bold text-xl text-neutral">0</p>
+            </div>
+            <div class="bg-orange-300 p-5 rounded-2xl border border-[#E6E7E9] shadow-lg shadow-slate-200">
+                <p>Interview</p>
+                <p id="Interview" class="font-bold text-xl text-info">0</p>
+            </div>
+            <div class="bg-emerald-300 p-5 rounded-2xl border border-[#E6E7E9] shadow-lg shadow-slate-200">
+                <p>Rejected</p>
+                <p id="Rejected" class="font-bold text-xl text-error">0</p>
+            </div>
+        </div>
+    </header>
+    <hr class="border text-[#E6E7E9] my-7 mx-27">
+    <!-- main section -->
+    <main class="w-10/12 mx-auto space-y-7">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="font-bold text-xl text-neutral/80">Available Jobs</h2>
+            <p class="text-sm text-gray-500">
+                8 jobs
+            </p>
+        </div>
+        <div>
+            <button onclick="toggleStyle('all-filter-btn')" class="btn btn-primary bnt-soft "
+                id="all-filter-btn">All</button>
+            <button onclick="toggleStyle('Interview-filter-btn')" class="btn bnt-soft text-neutral/50"
+                id="Interview-filter-btn">Interview</button>
+            <button onclick="toggleStyle('Rejected-filter-btn')" class="btn bnt-soft  text-neutral/50"
+                id="Rejected-filter-btn">Rejected</button>
+        </div>
+        <!-- filter -->
+        <section id="filterSection" class="hidden">
+
+        </section>
+        <!-- card section -->
+        <section id="all-card">
+            <!-- card 1 -->
+            <div class="card border bg-lime-300 border-[#E6E7E9] p-8 shadow-lg space-y-6">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">Mobile First Corp</p>
+                        <p class="position text-neutral/50">React Native Developer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        Remote • Full-time • $130,000 – $175,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Build cross-platform mobile applications using React Native. Work on products used by millions
+                        of users worldwide.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="delete-btn btn btn-soft rounded-full">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- card 2 -->
+            <div class="card border bg-red-400 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">TechNova Solutions
+                        <p>
+                        <p class="position text-neutral/50">Frontend Developer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        Dhaka • Full-time • $30,000 – $75,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Looking for a skilled developer with HTML, CSS, Tailwind & JavaScript experience.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+            <!-- card 3 -->
+            <div class="card border  bg-lime-300 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">Creative IT</p>
+                        <p class="position text-neutral/50">UI/UX Designer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        Chittagong • Full-time • $50,000 – $75,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Design modern and user-friendly interfaces.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+            <!-- card 4 -->
+            <div class="card border  bg-red-400 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">SoftHub</p>
+                        <p class="position text-neutral/50">React Developer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        Bogura • part-time • $30,000 – $70,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Build dynamic web apps using React.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+            <!-- card 5 -->
+            <div class="card border bg-lime-300 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">WebFlow Agency</p>
+                        <p class="position text-neutral/50">Web Designer & Developer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        Los Angeles, CA • Full-time • $80,000 – $175,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Create stunning web experiences for high-profile clients. Must have portfolio and experience
+                        with modern web design trends.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+            <!-- card 6 -->
+            <div class="card border  bg-red-400 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">DataViz Solutions</p>
+                        <p class="position text-neutral/50">Data Visualization Specialist</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        Remote • Full-time • $30,000 – $50,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong
+                        analytical thinking.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+            <!-- card 7 -->
+            <div class="card border bg-lime-300 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">MegaCorp Solutions</p>
+                        <p class="position text-neutral/50">JavaScript Developer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        New York, NY • part-time • $130,000 – $175,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        Build enterprise applications with JavaScript and modern frameworks. We offer competitive
+                        compensation, health insurance, and professional development opportunities.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+            <!-- card 8 -->
+            <div class="card border  bg-red-400 border-[#E6E7E9] p-8 shadow-lg mt-5">
+                <div class="left">
+                    <div>
+                        <p class="companyName text-neutral/80 font-medium">TechCorp Industries</p>
+                        <p class="position text-neutral/50">Senior Frontend Developer</p>
+                    </div>
+                    <p class="location text-sm text-gray-500 mt-2">
+                        San Francisco, CA • Full-time • $900,000 – $170,000
+                    </p>
+                    <p class="not inline-block bg-[#EEF4FF] text-neutral font-semibold text-xs px-2 py-1 rounded mt-3">
+                        NOT APPLIED</p>
+                    <p class="description text-sm text-gray-600 my-5">
+                        We are looking for an experienced Frontend Developer to build scalable web applications using
+                        React and TypeScript. You will work with a talented team on cutting-edge projects.
+                    </p>
+                    <div class="flex gap-3">
+                        <button class="btn-Interview btn btn-soft border border-green-500 text-green-600">
+                            INTERVIEW
+                        </button>
+                        <button class="btn-Rejected btn btn-soft border border-red-500 text-red-600">
+                            REJECTED
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-3 top-3">
+                    <button class="btn btn-soft rounded-full"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="./script.js"></script>
+</body>
+
+</html>
